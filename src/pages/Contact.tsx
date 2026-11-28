@@ -1,13 +1,21 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Send, MapPin, Phone, Mail, Clock } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, Send } from "lucide-react";
+import SiteLayout from "@/components/layout/SiteLayout";
+import PageHeader from "@/components/layout/PageHeader";
+import { Section } from "@/components/layout/Section";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { school } from "@/data/site";
+
+const details = [
+  { icon: MapPin, label: "Address", value: school.address },
+  { icon: Phone, label: "Phone", value: school.phone, href: `tel:${school.phone.replace(/\s/g, "")}` },
+  { icon: Mail, label: "Email", value: school.email, href: `mailto:${school.email}` },
+  { icon: Clock, label: "Office hours", value: school.officeHours },
+];
 
 const Contact = () => {
   const { toast } = useToast();
@@ -15,185 +23,77 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setSubmitting(true);
+    // TODO: send to Supabase / email once the admin panel is in place.
     setTimeout(() => {
       setSubmitting(false);
-      toast({
-        title: "Message Sent!",
-        description:
-          "Thank you for reaching out. We will respond within 24 hours.",
-      });
-      (e.target as HTMLFormElement).reset();
-    }, 1200);
+      toast({ title: "Message sent", description: "Thank you. We will respond as soon as possible." });
+      form.reset();
+    }, 800);
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <section
-        className="relative overflow-hidden"
-        style={{
-          background:
-            "linear-gradient(120deg, rgba(15,23,42,0.86) 0%, rgba(92,0,24,0.8) 50%, rgba(128,0,32,0.84) 100%), url('/la.jpeg') center/cover no-repeat",
-        }}
-      >
-        <div className="container py-14 md:py-20 text-white">
-          <span className="inline-flex rounded-full border border-amber-300/40 bg-amber-300/20 px-4 py-1 text-xs font-semibold tracking-wider text-amber-200">
-            CONTACT & SUPPORT
-          </span>
-          <h1 className="mt-5 text-3xl font-bold md:text-5xl">Contact Us</h1>
-          <p className="mt-3 max-w-2xl text-base text-rose-100 md:text-lg">
-            Reach out with any questions about admissions, academics, school
-            timings, or campus visits.
-          </p>
-        </div>
-      </section>
-
-      <div className="container py-16">
-        <div className="grid lg:grid-cols-5 gap-12">
-          <div className="lg:col-span-3">
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm md:p-10">
-              <h2 className="mb-6 text-2xl font-bold text-slate-900">
-                Send a Message
-              </h2>
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Your Name *</Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      required
-                      maxLength={100}
-                      placeholder="Full name"
-                    />
+    <SiteLayout>
+      <PageHeader
+        title="Contact Us"
+        intro="Questions about admissions, academics, fees or a campus visit? We are happy to help."
+      />
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <h2 className="text-2xl font-semibold">School office</h2>
+            <ul className="mt-6 space-y-5">
+              {details.map(({ icon: Icon, label, value, href }) => (
+                <li key={label} className="flex gap-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-accent text-primary">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <div>
+                    <p className="text-sm text-muted-foreground">{label}</p>
+                    {href ? (
+                      <a href={href} className="break-all font-medium hover:text-primary">{value}</a>
+                    ) : (
+                      <p className="font-medium">{value}</p>
+                    )}
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email Address *</Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      maxLength={255}
-                      placeholder="you@example.com"
-                    />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="subject">Subject</Label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    maxLength={200}
-                    placeholder="How can we help?"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="message">Message *</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    required
-                    maxLength={2000}
-                    rows={5}
-                    placeholder="Write your message here..."
-                  />
-                </div>
-                <Button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full gap-2 bg-rose-900 hover:bg-rose-950"
-                >
-                  <Send size={16} />
-                  {submitting ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-              <h3 className="mb-5 text-xl font-bold text-slate-900">
-                Get in Touch
-              </h3>
-              <div className="space-y-5">
-                <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-rose-50">
-                    <MapPin className="h-5 w-5 text-rose-900" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
-                      Address
-                    </p>
-                    <p className="text-sm text-slate-600">
-                      Village Nandok, District Office Road, India
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-rose-50">
-                    <Phone className="h-5 w-5 text-rose-900" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
-                      Phone
-                    </p>
-                    <p className="text-sm text-slate-600">+91 98765 43210</p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-rose-50">
-                    <Mail className="h-5 w-5 text-rose-900" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
-                      Email
-                    </p>
-                    <p className="text-sm text-slate-600">
-                      office@littleangel.edu.in
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-rose-50">
-                    <Clock className="h-5 w-5 text-rose-900" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
-                      Office Hours
-                    </p>
-                    <p className="text-sm text-slate-600">
-                      Mon-Sat: 8:30 AM - 3:30 PM
-                    </p>
-                  </div>
-                </div>
+          <form onSubmit={handleSubmit} className="space-y-5 rounded-lg border border-border p-6 md:p-8">
+            <h2 className="text-2xl font-semibold">Send a message</h2>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="name">Your name *</Label>
+                <Input id="name" name="name" required maxLength={100} autoComplete="name" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="phone">Phone number</Label>
+                <Input id="phone" name="phone" type="tel" maxLength={15} autoComplete="tel" />
               </div>
             </div>
-
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6">
-              <p className="text-xs font-semibold tracking-wider text-amber-700">
-                ADMISSIONS HELP DESK
-              </p>
-              <h4 className="mt-2 text-lg font-bold text-amber-900">
-                Need guidance before applying?
-              </h4>
-              <p className="mt-2 text-sm text-amber-800">
-                Our team can help with eligibility, required documents, and
-                admission timelines.
-              </p>
-              <Link
-                to="/admissions"
-                className="mt-4 inline-flex text-sm font-semibold text-amber-900 underline"
-              >
-                Go to Admissions
-              </Link>
+            <div className="space-y-2">
+              <Label htmlFor="email">Email address *</Label>
+              <Input id="email" name="email" type="email" required maxLength={255} autoComplete="email" />
             </div>
-          </div>
+            <div className="space-y-2">
+              <Label htmlFor="subject">Subject</Label>
+              <Input id="subject" name="subject" maxLength={200} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="message">Message *</Label>
+              <Textarea id="message" name="message" required maxLength={2000} rows={5} />
+            </div>
+            <Button type="submit" disabled={submitting} className="h-11 w-full gap-2">
+              <Send className="h-4 w-4" aria-hidden />
+              {submitting ? "Sending…" : "Send message"}
+            </Button>
+          </form>
         </div>
-      </div>
-      <Footer />
-    </div>
+      </Section>
+    </SiteLayout>
   );
 };
 

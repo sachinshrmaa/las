@@ -1,52 +1,20 @@
-import { Link, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import SiteLayout from "@/components/layout/SiteLayout";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname,
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-6">
-      <div className="w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <p className="text-xs font-semibold tracking-widest text-rose-900">
-          ERROR 404
-        </p>
-        <h1 className="mt-3 text-4xl font-bold text-slate-900 md:text-5xl">
-          Page Not Found
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-600 md:text-base">
-          The page you are looking for does not exist or may have been moved.
-          Please use one of the links below to continue browsing the site.
-        </p>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            to="/"
-            className="rounded-lg bg-rose-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-rose-950"
-          >
-            Go to Home
-          </Link>
-          <Link
-            to="/about"
-            className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-          >
-            About School
-          </Link>
-          <Link
-            to="/contact"
-            className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-          >
-            Contact Office
-          </Link>
-        </div>
+const NotFound = () => (
+  <SiteLayout>
+    <div className="container py-24 text-center md:py-32">
+      <p className="eyebrow">Error 404</p>
+      <h1 className="mt-3 text-4xl font-semibold md:text-5xl">Page not found</h1>
+      <p className="mx-auto mt-4 max-w-md text-muted-foreground">
+        The page you are looking for does not exist or may have moved.
+      </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Link to="/" className="btn-primary">Go to home</Link>
+        <Link to="/contact" className="btn-outline">Contact the office</Link>
       </div>
     </div>
-  );
-};
+  </SiteLayout>
+);
 
 export default NotFound;

@@ -17,24 +17,34 @@ Open Supabase SQL Editor and run:
 
 This creates:
 
-- news_items, event_items, gallery_items tables
+- news_items (notices), event_items, gallery_items tables
+- disclosure_documents table for CBSE Disclosure PDFs
+  (category: general | results | staff | infrastructure | fees | calendar;
+  subcategory for general: Affiliation, School Management, State Department NOC,
+  Fire Safety Certificate, Sanitation Certificate)
 - RLS policies for public read + authenticated admin write
 - public storage bucket `gallery` and object policies
 
 ## 3) Authentication
 
-In Supabase dashboard:
+In the Supabase dashboard:
 
-- Authentication -> Users -> Add user
-- Create admin email/password
+- Authentication -> Sign In / Providers -> **turn off "Allow new users to sign up"**.
+  Any signed-in user can edit content, so only accounts you create should exist.
+- Authentication -> Users -> Add user, and create the admin email/password.
 
-Then sign in at `/admin`.
+## 4) Admin panel
 
-## 4) Upload workflow
+- Login: `/admin`
+- Dashboard: `/admin/dashboard`
 
-In Admin -> Gallery tab, you can now:
+Tabs:
 
-- upload an image file directly (recommended)
-- or paste an external image URL
+- Notices: text, date and an optional PDF attachment (`documents` bucket).
+- Events: name, date, venue, description and an optional photo (`gallery` bucket).
+- Gallery: photo upload with caption (`gallery` bucket).
+- CBSE Documents: choose a category (and document type for General Information)
+  and upload a PDF (`documents` bucket). These appear on `/cbse-disclosure`.
 
-Uploaded files are stored in Supabase Storage bucket `gallery` and saved to gallery_items.src as public URL.
+Without Supabase env vars, `npm run dev` opens the dashboard in a local preview
+mode that saves to the browser only. Production builds show a setup message instead.

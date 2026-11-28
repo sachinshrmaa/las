@@ -1,103 +1,36 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { fetchContentStore, type GalleryItem } from "@/lib/contentStore";
+import SiteLayout from "@/components/layout/SiteLayout";
+import PageHeader from "@/components/layout/PageHeader";
+import { Section } from "@/components/layout/Section";
+import { useContent } from "@/hooks/use-content";
+import { facilities } from "@/data/infrastructure";
 
 const Gallery = () => {
-  const [adminGalleryItems, setAdminGalleryItems] = useState<GalleryItem[]>([]);
-
-  useEffect(() => {
-    fetchContentStore().then((data) => {
-      setAdminGalleryItems(data.gallery);
-    });
-  }, []);
+  const { content } = useContent();
+  // Until photos are uploaded from the admin panel, show campus photos.
+  const items =
+    content.gallery.length > 0
+      ? content.gallery
+      : facilities.map((f) => ({ id: f.id, title: f.title, desc: "", src: f.img }));
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-
-      <section
-        className="relative overflow-hidden"
-        style={{
-          background:
-            "linear-gradient(120deg, rgba(15,23,42,0.88) 0%, rgba(92,0,24,0.82) 52%, rgba(128,0,32,0.84) 100%), url('/la.jpeg') center/cover no-repeat",
-        }}
-      >
-        <div className="container py-14 md:py-20 text-white">
-          <span className="inline-flex rounded-full border border-amber-300/40 bg-amber-300/20 px-4 py-1 text-xs font-semibold tracking-wider text-amber-200">
-            CAMPUS GLIMPSES
-          </span>
-          <h1 className="mt-5 text-3xl font-bold md:text-5xl">Photo Gallery</h1>
-          <p className="mt-3 max-w-2xl text-base text-rose-100 md:text-lg">
-            A visual walkthrough of academics, infrastructure, and student life
-            at Little Angel Senior Secondary School.
-          </p>
-        </div>
-      </section>
-
-      <section className="container py-12 md:py-16">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {adminGalleryItems.map((item) => (
-            <article
-              key={`${item.title}-${item.src}`}
-              className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-            >
-              <img
-                src={item.src}
-                alt={item.title}
-                className="h-52 w-full object-cover"
-                loading="lazy"
-              />
-              <div className="p-5">
-                <h2 className="text-lg font-bold text-slate-900">
-                  {item.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {item.desc}
-                </p>
-              </div>
-            </article>
+    <SiteLayout>
+      <PageHeader title="Photo Gallery" intro="Glimpses of academics, events and everyday life on campus." />
+      <Section>
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item) => (
+            <li key={item.id}>
+              <figure>
+                <img src={item.src} alt={item.title} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />
+                <figcaption className="mt-3">
+                  <span className="font-medium">{item.title}</span>
+                  {item.desc && <span className="mt-0.5 block text-sm text-muted-foreground">{item.desc}</span>}
+                </figcaption>
+              </figure>
+            </li>
           ))}
-          {adminGalleryItems.length === 0 && (
-            <div className="md:col-span-2 lg:col-span-3 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-600">
-              No gallery photos found in database.
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="bg-slate-50 py-12">
-        <div className="container rounded-2xl border border-rose-200 bg-gradient-to-r from-rose-900 to-rose-950 p-8 text-white">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold tracking-wider text-rose-100">
-                VISIT THE CAMPUS
-              </p>
-              <h3 className="mt-1 text-2xl font-bold">
-                Schedule a Guided Tour
-              </h3>
-            </div>
-            <div className="flex gap-3">
-              <Link
-                to="/contact"
-                className="rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-slate-900"
-              >
-                Book Visit
-              </Link>
-              <Link
-                to="/admissions"
-                className="rounded-lg border border-white/40 px-5 py-2.5 text-sm font-semibold text-white"
-              >
-                View Admissions
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
+        </ul>
+      </Section>
+    </SiteLayout>
   );
 };
 
