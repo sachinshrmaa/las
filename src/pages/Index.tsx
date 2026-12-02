@@ -58,31 +58,49 @@ const facilities = [
 ];
 
 const Hero = () => (
-  <section className="relative isolate overflow-hidden bg-slate-900">
+  <section className="relative isolate flex min-h-[540px] items-center overflow-hidden bg-slate-950 lg:min-h-[min(56.25vw,calc(100vh-108px))]">
     <img
-      src="/la.jpeg"
-      alt="Little Angel Senior Secondary School campus"
-      className="absolute inset-0 -z-10 h-full w-full object-cover"
+      src="/Little-Angel-School.png"
+      alt="Little Angel Senior Secondary School campus in Nandok, East Sikkim"
+      className="absolute inset-0 -z-10 h-full w-full object-cover object-[72%_center] md:object-center"
     />
-    <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/85 via-slate-950/60 to-slate-950/20" />
-    <div className="container py-24 md:py-32 lg:py-36">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
-        CBSE affiliated · Since {school.founded}
-      </p>
-      <h1 className="mt-4 max-w-2xl text-4xl font-semibold leading-[1.1] text-white md:text-6xl">
-        Quality education, <em className="font-medium text-white/80">rooted in values.</em>
-      </h1>
-      <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
-        An English-medium school in Nandok offering Nursery to Class XII, with
-        the Science stream at Senior Secondary level.
-      </p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Link to="/admissions" className="btn-light">
-          Admissions 2026–27 <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
-        <Link to="/about" className="btn-ghost-light">
-          About the School
-        </Link>
+    <div
+      className="absolute inset-0 -z-10 bg-slate-950/35 lg:bg-transparent"
+      style={{
+        backgroundImage:
+          "linear-gradient(90deg, rgba(10, 19, 32, 0.92) 0%, rgba(10, 19, 32, 0.8) 38%, rgba(10, 19, 32, 0.45) 58%, rgba(10, 19, 32, 0.08) 78%, rgba(10, 19, 32, 0) 100%)",
+      }}
+    />
+    <div className="w-full px-6 py-14 sm:px-10 sm:py-16 lg:px-[5%] lg:py-[7%]">
+      <div className="w-full lg:max-w-[55%]">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
+          CBSE affiliated · Since {school.founded}
+        </p>
+        <div className="mt-3 h-px w-12 bg-amber-200/60" aria-hidden />
+        <h1 className="mt-5 text-4xl font-semibold leading-[1.12] text-white sm:text-5xl lg:text-[3.5rem]">
+          Where dreams take root,
+          <span className="mt-1 block font-medium italic text-white/85">
+            and futures take shape.
+          </span>
+        </h1>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 md:text-[17px]">
+          Nestled in the serene hills of Nandok, Sikkim, we believe quality
+          education should be within every child&apos;s reach — nurturing
+          knowledge, character and limitless possibilities.
+        </p>
+        <div className="mt-7 border-t border-white/20 pt-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75 sm:text-xs">
+            English Medium · Nursery to XII · Science Stream at +2
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link to="/about" className="btn-light">
+              Explore Our School <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link to="/admissions" className="btn-ghost-light">
+              Admissions 2026–27
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   </section>
