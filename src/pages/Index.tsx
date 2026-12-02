@@ -57,50 +57,131 @@ const facilities = [
   { title: "Playground", href: "/infrastructure#playground", img: sportsImg },
 ];
 
+const CornerAccent = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 48 48"
+    fill="none"
+    aria-hidden
+    className={className}
+  >
+    {/* Burgundy corner wedge */}
+    <path
+      d="M7 4H35L44 13V41L7 4Z"
+      fill="#7C222B"
+      stroke="#D4BA7F"
+      strokeOpacity="0.85"
+      strokeWidth="1.2"
+    />
+    {/* Outer thin gold hairline */}
+    <path
+      d="M4 1H36L47 12V44"
+      stroke="#D4BA7F"
+      strokeOpacity="0.5"
+      strokeWidth="1"
+    />
+    {/* Inner chamfer border */}
+    <path
+      d="M0 8L40 48"
+      stroke="#D4BA7F"
+      strokeOpacity="0.9"
+      strokeWidth="1.5"
+    />
+  </svg>
+);
+
 const Hero = () => (
   <section className="relative isolate flex min-h-[540px] items-center overflow-hidden bg-slate-950 lg:min-h-[min(56.25vw,calc(100vh-108px))]">
     <img
       src="/Little-Angel-School.png"
       alt="Little Angel Senior Secondary School campus in Nandok, East Sikkim"
-      className="absolute inset-0 -z-10 h-full w-full object-cover object-[72%_center] md:object-center"
+      className="absolute inset-0 -z-10 h-full w-full object-cover object-[75%_center] md:object-center"
     />
-    <div
-      className="absolute inset-0 -z-10 bg-slate-950/35 lg:bg-transparent"
-      style={{
-        backgroundImage:
-          "linear-gradient(90deg, rgba(10, 19, 32, 0.92) 0%, rgba(10, 19, 32, 0.8) 38%, rgba(10, 19, 32, 0.45) 58%, rgba(10, 19, 32, 0.08) 78%, rgba(10, 19, 32, 0) 100%)",
-      }}
-    />
-    <div className="w-full px-6 py-14 sm:px-10 sm:py-16 lg:px-[5%] lg:py-[7%]">
-      <div className="w-full lg:max-w-[55%]">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
-          CBSE affiliated · Since {school.founded}
-        </p>
-        <div className="mt-3 h-px w-12 bg-amber-200/60" aria-hidden />
-        <h1 className="mt-5 text-4xl font-semibold leading-[1.12] text-white sm:text-5xl lg:text-[3.5rem]">
-          Where dreams take root,
-          <span className="mt-1 block font-medium italic text-white/85">
-            and futures take shape.
-          </span>
-        </h1>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 md:text-[17px]">
-          Nestled in the serene hills of Nandok, Sikkim, we believe quality
-          education should be within every child&apos;s reach — nurturing
-          knowledge, character and limitless possibilities.
-        </p>
-        <div className="mt-7 border-t border-white/20 pt-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75 sm:text-xs">
-            English Medium · Nursery to XII · Science Stream at +2
+    <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/20 via-transparent to-transparent" />
+    <div className="w-full px-5 py-12 sm:px-10 sm:py-14 lg:px-[5%] lg:py-[6%]">
+      <div className="relative w-full max-w-[650px] lg:max-w-[54%]">
+        {/* Outer gold hairline edges */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -top-[7px] -left-[7px] right-[36px] h-px bg-[#D4BA7F]/50"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -top-[7px] -left-[7px] bottom-[36px] w-px bg-[#D4BA7F]/50"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute top-[36px] -right-[7px] -bottom-[7px] w-px bg-[#D4BA7F]/50"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -bottom-[7px] left-[36px] -right-[7px] h-px bg-[#D4BA7F]/50"
+        />
+
+        {/* Chamfered dark translucent glass box */}
+        <div
+          className="bg-[#111D27]/70 px-6 py-7 shadow-2xl shadow-black/35 backdrop-blur-[2px] sm:px-10 sm:py-9"
+          style={{
+            clipPath:
+              "polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 40px 100%, 0 calc(100% - 40px))",
+          }}
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DFC78E]">
+            CBSE affiliated · Since {school.founded}
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link to="/about" className="btn-light">
-              Explore Our School <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-            <Link to="/admissions" className="btn-ghost-light">
-              Admissions 2026–27
-            </Link>
+          <div className="mt-3 h-[1.5px] w-12 bg-[#DFC78E]" aria-hidden />
+          <h1 className="mt-5 text-3xl font-semibold leading-[1.12] text-[#F8F6F1] sm:text-5xl lg:text-[3.25rem]">
+            Where dreams take root,
+            <span className="mt-1 block font-semibold italic text-[#DFC78E]">
+              and futures take shape.
+            </span>
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E6E9ED] sm:text-[17px]">
+            Nestled in the serene hills of Nandok, Sikkim, we believe quality
+            education should be within every child&apos;s reach — nurturing
+            knowledge, character and limitless possibilities.
+          </p>
+          <div className="mt-6 border-t border-[#D4BA7F]/30 pt-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#DFC78E]/90 sm:text-xs">
+              English Medium · Nursery to XII · Science Stream at +2
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link
+                to="/about"
+                className="btn border border-[#A43A45]/60 bg-[#7C222B] text-white hover:bg-[#8E2832]"
+              >
+                Explore Our School <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link
+                to="/admissions"
+                className="btn border border-[#D4BA7F]/80 bg-black/25 text-white hover:border-[#DFC78E] hover:bg-[#D4BA7F]/15"
+              >
+                Admissions 2026–27
+              </Link>
+            </div>
           </div>
         </div>
+
+        {/* Inner gold border straight edges */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute top-0 left-0 right-[40px] h-[1.5px] bg-[#D4BA7F]/90"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute top-[40px] right-0 bottom-0 w-[1.5px] bg-[#D4BA7F]/90"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 left-[40px] right-0 h-[1.5px] bg-[#D4BA7F]/90"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute top-0 bottom-[40px] left-0 w-[1.5px] bg-[#D4BA7F]/90"
+        />
+
+        {/* Chamfered corner frames & burgundy wedges */}
+        <CornerAccent className="pointer-events-none absolute -top-[8px] -right-[8px] h-12 w-12" />
+        <CornerAccent className="pointer-events-none absolute -bottom-[8px] -left-[8px] h-12 w-12 rotate-180" />
       </div>
     </div>
   </section>
